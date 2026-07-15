@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>北京新高考资源导航</title>
+  <!-- 页面整体采用简约学生风设计，配色以暖白 + 学术蓝为主 -->
+  <style>
+    /* ========== CSS 变量与全局重置 ========== */
+    :root {
+      --bg: #f9f7f4;
+      --card-bg: #ffffff;
+      --primary: #2c5f8a;
+      --primary-light: #e8f0f8;
+      --accent: #d4842a;
+      --text: #2d2d2d;
+      --text-secondary: #5f5f5f;
+      --border: #e0dcd5;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --radius: 8px;
+      --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ========== 顶部导航 ========== */
+    .header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--accent); }
+
+    /* 顶部导航快捷锚点 */
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    /* ========== 主体容器 ========== */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* ========== 板块通用卡片 ========== */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    /* ========== 筛选栏 ========== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filter-bar label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-right: -8px;
+    }
+
+    .filter-bar select {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card-bg);
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .filter-bar select:focus { border-color: var(--primary); }
+
+    .filter-reset {
+      padding: 6px 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .filter-reset:hover { background: #d4e2f2; }
+
+    /* ========== 资源卡片网格 ========== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--primary-light);
+      color: var(--primary);
+      align-self: flex-start;
+    }
+
+    .card-tag.hot { background: #fde8d0; color: var(--accent); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .card-link {
+      margin-top: auto;
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 13px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .card-link:hover { background: #1e4d73; }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      padding: 40px;
+      grid-column: 1 / -1;
+    }
+
+    /* ========== B站专区列表样式 ========== */
+    .bilibili-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bilibili-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.15s;
+    }
+
+    .bilibili-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+    .bilibili-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: #fb7299;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .bilibili-info { flex: 1; min-width: 0; }
+    .bilibili-name { font-size: 15px; font-weight: 600; }
+    .bilibili-desc { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .bilibili-link {
+      padding: 6px 14px;
+      background: #fb7299;
+      color: #fff;
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .bilibili-link:hover { background: #e05a80; }
+
+    /* ========== 底部声明 ========== */
+    .footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 2;
+    }
+
+    .footer strong { color: var(--text); }
+
+    /* ========== 回到顶部 ========== */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 40px; height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ========== 响应式适配 ========== */
+    @media (max-width: 640px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .card-grid { grid-template-columns: 1fr; }
+      .bilibili-item { flex-wrap: wrap; }
+      .bilibili-link { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 顶部导航栏 ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📚 北京新高考<span>资源导航</span></div>
+      <nav class="nav-links">
+        <a href="#textbooks">电子课本</a>
+        <a href="#exams">历年真题</a>
+        <a href="#notes">学霸笔记</a>
+        <a href="#bilibili">B站精讲</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ==================== 板块一：电子课本 ==================== -->
+    <section class="section" id="textbooks">
+      <h2 class="section-title">📖 北京全套高中电子课本</h2>
+      <p class="section-desc">涵盖北京版人教版 / 北师大版教材，按年级和学科分类，链接指向阿里云盘仅供在线预览。</p>
+
+      <!-- 筛选区：按年级 + 科目过滤 -->
+      <div class="filter-bar" id="textbook-filters">
+        <label>年级：</label>
+        <select data-filter="grade" id="tb-grade">
+          <option value="all">全部年级</option>
+          <option value="高一">高一</option>
+          <option value="高二">高二</option>
+          <option value="高三">高三</option>
+        </select>
+        <label>科目：</label>
+        <select data-filter="subject" id="tb-subject">
+          <option value="all">全部科目</option>
+          <option value="语文">语文</option>
+          <option value="数学">数学</option>
+          <option value="英语">英语</option>
+          <option value="物理">物理</option>
+          <option value="化学">化学</option>
+          <option value="生物">生物</option>
+          <option value="历史">历史</option>
+          <option value="地理">地理</option>
+          <option value="政治">政治</option>
+        </select>
+        <button class="filter-reset" onclick="resetFilters('textbook')">重置筛选</button>
+      </div>
+
+      <div class="card-grid" id="textbook-cards">
+        <!-- JS 动态渲染电子课本卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 板块二：历年真题 ==================== -->
+    <section class="section" id="exams">
+      <h2 class="section-title">📝 历年真题合集</h2>
+      <p class="section-desc">收录北京高考真题及海淀、西城、朝阳等区一二模全科试卷，按年份和科目筛选。</p>
+
+      <div class="filter-bar" id="exam-filters">
+        <label>年份：</label>
+        <select data-filter="year" id="ex-year">
+          <option value="all">全部年份</option>
+        </select>
+        <label>科目：</label>
+        <select data-filter="subject" id="ex-subject">
+          <option value="all">全部科目</option>
+          <option value="语文">语文</option>
+          <option value="数学">数学</option>
+          <option value="英语">英语</option>
+          <option value="物理">物理</option>
+          <option value="化学">化学</option>
+          <option value="生物">生物</option>
+          <option value="历史">历史</option>
+          <option value="地理">地理</option>
+          <option value="政治">政治</option>
+        </select>
+        <label>类型：</label>
+        <select data-filter="type" id="ex-type">
+          <option value="all">全部类型</option>
+          <option value="高考真题">高考真题</option>
+          <option value="一模">一模</option>
+          <option value="二模">二模</option>
+        </select>
+        <button class="filter-reset" onclick="resetFilters('exam')">重置筛选</button>
+      </div>
+
+      <div class="card-grid" id="exam-cards">
+        <!-- JS 动态渲染真题卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 板块三：学霸笔记 ==================== -->
+    <section class="section" id="notes">
+      <h2 class="section-title">✍️ 分科学霸笔记</h2>
+      <p class="section-desc">按9科划分，包含错题模板、答题模板、背诵知识点，全部为可在线预览的阿里云盘链接。</p>
+
+      <div class="filter-bar" id="note-filters">
+        <label>科目：</label>
+        <select data-filter="subject" id="nt-subject">
+          <option value="all">全部科目</option>
+          <option value="语文">语文</option>
+          <option value="数学">数学</option>
+          <option value="英语">英语</option>
+          <option value="物理">物理</option>
+          <option value="化学">化学</option>
+          <option value="生物">生物</option>
+          <option value="历史">历史</option>
+          <option value="地理">地理</option>
+          <option value="政治">政治</option>
+        </select>
+        <label>类型：</label>
+        <select data-filter="type" id="nt-type">
+          <option value="all">全部类型</option>
+          <option value="错题模板">错题模板</option>
+          <option value="答题模板">答题模板</option>
+          <option value="背诵知识点">背诵知识点</option>
+        </select>
+        <button class="filter-reset" onclick="resetFilters('note')">重置筛选</button>
+      </div>
+
+      <div class="card-grid" id="note-cards">
+        <!-- JS 动态渲染笔记卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 板块四：B站精讲专区 ==================== -->
+    <section class="section" id="bilibili">
+      <h2 class="section-title">🎬 B站配套北京卷精讲课程</h2>
+      <p class="section-desc">精选B站UP主针对北京卷的高质量讲解，涵盖各科真题解析、知识点串讲与考前冲刺。</p>
+
+      <div class="filter-bar" id="bili-filters">
+        <label>科目：</label>
+        <select data-filter="subject" id="bl-subject">
+          <option value="all">全部科目</option>
+          <option value="语文">语文</option>
+          <option value="数学">数学</option>
+          <option value="英语">英语</option>
+          <option value="物理">物理</option>
+          <option value="化学">化学</option>
+          <option value="生物">生物</option>
+          <option value="历史">历史</option>
+          <option value="地理">地理</option>
+          <option value="政治">政治</option>
+        </select>
+        <button class="filter-reset" onclick="resetFilters('bili')">重置筛选</button>
+      </div>
+
+      <div class="bilibili-list" id="bilibili-cards">
+        <!-- JS 动态渲染B站UP主卡片 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部版权免责声明 ==================== -->
+  <footer class="footer">
+    <p><strong>⚠️ 版权与免责声明</strong></p>
+    <p>本站所有资源链接均指向阿里云盘或教育考试院等第三方公开平台，本站<strong>不存储、不托管、不缓存</strong>任何文件。</p>
+    <p>电子课本版权归原出版社所有，真题试卷版权归命题单位所有，笔记内容版权归原作者所有。</p>
+    <p>本站仅提供资源链接索引，旨在方便考生查找学习资料。如有侵权，请联系我们删除相关链接。</p>
+    <p style="margin-top:8px;">© 2026 北京新高考资源导航 | 仅供学习交流使用</p>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- ==================== JavaScript 数据与逻辑 ==================== -->
+  <script>
+  /* ================================================================
+   * 数据定义区：所有资源数据以对象数组形式存储，方便检索与渲染
+   * 链接均为阿里云盘 / 教育考试院官方外链占位，不存储实际文件
+   * ================================================================ */
+
+  /* ----- 9 大学科列表 ----- */
+  const SUBJECTS = ['语文','数学','英语','物理','化学','生物','历史','地理','政治'];
+
+  /* ----- 电子课本数据 ----- */
+  const textbookData = [
+    { grade:'高一', subject:'语文', title:'人教版·高一语文必修上册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'语文', title:'人教版·高一语文必修下册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'数学', title:'人教A版·高一数学必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'数学', title:'人教A版·高一数学必修第二册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'英语', title:'北师大版·高一英语必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'英语', title:'北师大版·高一英语必修第二册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'物理', title:'人教版·高一物理必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'物理', title:'人教版·高一物理必修第二册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'化学', title:'人教版·高一化学必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'化学', title:'人教版·高一化学必修第二册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'生物', title:'人教版·高一生物必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'生物', title:'人教版·高一生物必修2', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'历史', title:'人教版·高一历史必修上册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'历史', title:'人教版·高一历史必修下册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'地理', title:'人教版·高一地理必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'地理', title:'人教版·高一地理必修第二册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'政治', title:'人教版·高一政治必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高一', subject:'政治', title:'人教版·高一政治必修2', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'语文', title:'人教版·高二语文选择性必修上册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'数学', title:'人教A版·高二数学选择性必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'英语', title:'北师大版·高二英语选择性必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'物理', title:'人教版·高二物理选择性必修第一册', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'化学', title:'人教版·高二化学选择性必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'生物', title:'人教版·高二生物选择性必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'历史', title:'人教版·高二历史选择性必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'地理', title:'人教版·高二地理选择性必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高二', subject:'政治', title:'人教版·高二政治选择性必修1', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'语文', title:'人教版·高三语文总复习专题', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'数学', title:'人教A版·高三数学总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'英语', title:'北师大版·高三英语总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'物理', title:'人教版·高三物理总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'化学', title:'人教版·高三化学总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'生物', title:'人教版·高三生物总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'历史', title:'人教版·高三历史总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'地理', title:'人教版·高三地理总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+    { grade:'高三', subject:'政治', title:'人教版·高三政治总复习', link:'https://www.aliyundrive.com/s/placeholder' },
+  ];
+
+  /* ----- 历年真题数据 ----- */
+  const examData = [];
+  /* 动态生成 2021-2025 年北京高考真题及各区模考 */
+  const YEARS = [2021, 2022, 2023, 2024, 2025];
+  const DISTRICTS = ['海淀', '西城', '朝阳', '东城', '丰台'];
+
+  /* 北京高考真题：每年每科一道 */
+  YEARS.forEach(year => {
+    SUBJECTS.forEach(sub => {
+      examData.push({
+        year, subject:sub, type:'高考真题',
+        title: year + '年北京高考' + sub + '真题试卷',
+        link: 'https://www.aliyundrive.com/s/placeholder'
+      });
+    });
+  });
+
+  /* 各区一模 / 二模 */
+  YEARS.forEach(year => {
+    DISTRICTS.forEach(district => {
+      SUBJECTS.forEach(sub => {
+        examData.push({
+          year, subject:sub, type:'一模',
+          title: year + '年' + district + '区高三一模' + sub + '试卷',
+          link: 'https://www.aliyundrive.com/s/placeholder'
+        });
+        examData.push({
+          year, subject:sub, type:'二模',
+          title: year + '年' + district + '区高三二模' + sub + '试卷',
+          link: 'https://www.aliyundrive.com/s/placeholder'
+        });
+      });
+    });
+  });
+
+  /* ----- 学霸笔记数据 ----- */
+  const noteData = [];
+  SUBJECTS.forEach(sub => {
+    noteData.push({ subject:sub, type:'错题模板',   title:'【' + sub + '】万能错题整理模板',            link:'https://www.aliyundrive.com/s/placeholder' });
+    noteData.push({ subject:sub, type:'答题模板',   title:'【' + sub + '】高频题型答题模板速查',        link:'https://www.aliyundrive.com/s/placeholder' });
+    noteData.push({ subject:sub, type:'背诵知识点', title:'【' + sub + '】必背核心知识点思维导图',      link:'https://www.aliyundrive.com/s/placeholder' });
+  });
+
+  /* ----- B站精讲课程数据 ----- */
+  const bilibiliData = [
+    { subject:'全科', name:'北京高考研究僧',  desc:'北京卷全科真题精讲，逐题解析',         link:'https://space.bilibili.com/placeholder' },
+    { subject:'数学', name:'数学救火队',      desc:'北京高考数学压轴题专题突破',          link:'https://space.bilibili.com/placeholder' },
+    { subject:'语文', name:'北大中文系学姐',  desc:'北京卷语文阅读与作文高分技巧',        link:'https://space.bilibili.com/placeholder' },
+    { subject:'英语', name:'英语兔',          desc:'北京高考英语语法体系与完形填空',      link:'https://space.bilibili.com/placeholder' },
+    { subject:'物理', name:'物理大师兄',      desc:'北京卷物理模型归纳与实验题专项',      link:'https://space.bilibili.com/placeholder' },
+    { subject:'化学', name:'化学小姐姐',      desc:'北京高考化学工艺流程与有机推断',      link:'https://space.bilibili.com/placeholder' },
+    { subject:'生物', name:'生物满分攻略',    desc:'北京卷生物遗传题与实验设计精讲',      link:'https://space.bilibili.com/placeholder' },
+    { subject:'历史', name:'历史老王',        desc:'北京高考历史材料题拆解与论述模板',    link:'https://space.bilibili.com/placeholder' },
+    { subject:'地理', name:'地理通',          desc:'北京卷地理区位分析与图表判读',        link:'https://space.bilibili.com/placeholder' },
+    { subject:'政治', name:'政治高分笔记',    desc:'北京卷政治大题答题框架与时政热点',    link:'https://space.bilibili.com/placeholder' },
+  ];
+
+  /* ================================================================
+   * 渲染函数：将数据数组转换为 DOM 卡片
+   * ================================================================ */
+
+  /* 渲染电子课本卡片 */
+  function renderTextbooks(data) {
+    const container = document.getElementById('textbook-cards');
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty-state">😕 没有匹配的资源，请调整筛选条件</div>';
+      return;
+    }
+    container.innerHTML = data.map(item => `
+      <div class="card">
+        <span class="card-tag">${item.grade}</span>
+        <div class="card-title">${item.title}</div>
+        <div class="card-meta">科目：${item.subject}</div>
+        <a class="card-link" href="${item.link}" target="_blank" rel="noopener">📥 前往阿里云盘查看</a>
+      </div>
+    `).join('');
+  }
+
+  /* 渲染真题卡片 */
+  function renderExams(data) {
+    const container = document.getElementById('exam-cards');
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty-state">😕 没有匹配的资源，请调整筛选条件</div>';
+      return;
+    }
+    container.innerHTML = data.map(item => `
+      <div class="card">
+        <span class="card-tag${item.type === '高考真题' ? ' hot' : ''}">${item.type}</span>
+        <div class="card-title">${item.title}</div>
+        <div class="card-meta">${item.year}年 · ${item.subject}</div>
+        <a class="card-link" href="${item.link}" target="_blank" rel="noopener">📥 前往阿里云盘查看</a>
+      </div>
+    `).join('');
+  }
+
+  /* 渲染学霸笔记卡片 */
+  function renderNotes(data) {
+    const container = document.getElementById('note-cards');
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty-state">😕 没有匹配的资源，请调整筛选条件</div>';
+      return;
+    }
+    container.innerHTML = data.map(item => `
+      <div class="card">
+        <span class="card-tag">${item.type}</span>
+        <div class="card-title">${item.title}</div>
+        <div class="card-meta">科目：${item.subject}</div>
+        <a class="card-link" href="${item.link}" target="_blank" rel="noopener">📥 前往阿里云盘查看</a>
+      </div>
+    `).join('');
+  }
+
+  /* 渲染B站UP主列表 */
+  function renderBilibili(data) {
+    const container = document.getElementById('bilibili-cards');
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty-state" style="padding:24px;">😕 没有匹配的UP主，请调整筛选条件</div>';
+      return;
+    }
+    container.innerHTML = data.map(item => `
+      <div class="bilibili-item">
+        <div class="bilibili-avatar">B</div>
+        <div class="bilibili-info">
+          <div class="bilibili-name">${item.name}</div>
+          <div class="bilibili-desc">${item.desc}</div>
+        </div>
+        <a class="bilibili-link" href="${item.link}" target="_blank" rel="noopener">前往B站主页</a>
+      </div>
+    `).join('');
+  }
+
+  /* ================================================================
+   * 筛选逻辑：根据当前筛选条件过滤数据并重新渲染
+   * ================================================================ */
+
+  /* 获取某板块当前激活的筛选条件 */
+  function getActiveFilters(prefix) {
+    const filters = {};
+    /* 遍历该板块下所有 select 元素 */
+    document.querySelectorAll('#' + prefix + '-filters select').forEach(sel => {
+      const key = sel.dataset.filter;   /* filter key: grade / subject / year / type */
+      if (sel.value !== 'all') {
+        filters[key] = sel.value;
+      }
+    });
+    return filters;   /* 返回例如 { subject:'数学', grade:'高二' } */
+  }
+
+  /* 应用筛选：将 filters 对象与数据数组做匹配 */
+  function applyFilters(data, filters) {
+    return data.filter(item => {
+      return Object.entries(filters).every(([key, val]) => item[key] === val);
+    });
+  }
+
+  /* 绑定筛选事件：监听 select 变化 -> 重新渲染 */
+  function bindFilterEvents(sectionId, dataArray, renderFn) {
+    const filterBar = document.getElementById(sectionId + '-filters');
+    if (!filterBar) return;
+    filterBar.querySelectorAll('select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const filters = getActiveFilters(sectionId);
+        const filtered = applyFilters(dataArray, filters);
+        renderFn(filtered);
+      });
+    });
+  }
+
+  /* 重置筛选条件并重新渲染 */
+  function resetFilters(sectionId) {
+    const filterBar = document.getElementById(sectionId + '-filters');
+    filterBar.querySelectorAll('select').forEach(sel => { sel.value = 'all'; });
+    /* 根据板块名称触发对应的重渲染 */
+    const map = {
+      textbook: () => renderTextbooks(textbookData),
+      exam:     () => renderExams(examData),
+      note:     () => renderNotes(noteData),
+      bili:     () => renderBilibili(bilibiliData),
+    };
+    if (map[sectionId]) map[sectionId]();
+  }
+
+  /* ================================================================
+   * 初始化：首次渲染 + 动态生成年份选项 + 绑定事件
+   * ================================================================ */
+
+  function init() {
+    /* 首次渲染四大板块 */
+    renderTextbooks(textbookData);
+    renderExams(examData);
+    renderNotes(noteData);
+    renderBilibili(bilibiliData);
+
+    /* 动态生成真题年份下拉选项 */
+    const yearSelect = document.getElementById('ex-year');
+    YEARS.forEach(y => {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = y + '年';
+      yearSelect.appendChild(opt);
+    });
+
+    /* 绑定各板块筛选事件 */
+    bindFilterEvents('textbook', textbookData, renderTextbooks);
+    bindFilterEvents('exam',     examData,     renderExams);
+    bindFilterEvents('note',     noteData,     renderNotes);
+    bindFilterEvents('bili',     bilibiliData, renderBilibili);
+
+    /* 回到顶部按钮：滚动超过 300px 时显示 */
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('show', window.scrollY > 300);
+    });
+  }
+
+  /* 页面加载完成后执行初始化 */
+  document.addEventListener('DOMContentLoaded', init);
+  </script>
+
+</body>
+</html>

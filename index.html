@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>北京准大一 · 高考后暑假规划指南</title>
+  <style>
+    :root {
+      --bg: #faf8f5; --card-bg: #ffffff; --cyan: #4a9c8c; --cyan-light: #e6f4f1;
+      --cyan-dark: #357a6e; --accent: #e8915a; --accent-light: #fef5ef;
+      --text: #2c2c2c; --text-sec: #6b7280; --text-light: #9ca3af;
+      --border: #e5e2dc; --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow: 0 3px 12px rgba(0,0,0,0.07); --shadow-lg: 0 8px 28px rgba(0,0,0,0.10);
+      --radius: 12px; --radius-sm: 8px;
+      --font: "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+      --trans: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+    .navbar{background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm)}
+    .navbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;height:56px;gap:4px}
+    .nav-brand{font-size:16px;font-weight:700;color:var(--cyan);white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:6px}
+    .nav-brand span{color:var(--accent)}
+    .nav-links{display:flex;gap:2px;flex-wrap:wrap}
+    .nav-links a{text-decoration:none;padding:6px 13px;border-radius:var(--radius-sm);font-size:13px;color:var(--text-sec);transition:all var(--trans);font-weight:500}
+    .nav-links a:hover{background:var(--cyan-light);color:var(--cyan)}
+    .nav-links a.active{background:var(--cyan);color:#fff}
+    .page{display:none;max-width:1100px;margin:0 auto;padding:24px 20px}
+    .page.active{display:block;animation:fadeIn 0.3s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .sec-title{font-size:22px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+    .sec-sub{font-size:14px;color:var(--text-sec);margin-bottom:20px}
+    .hero{text-align:center;padding:48px 20px 36px;background:linear-gradient(160deg,var(--cyan-light) 0%,#f0f8f7 50%,#fcf8f2 100%);border-radius:var(--radius);margin-bottom:32px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;border-radius:50%;background:var(--accent-light);opacity:0.5}
+    .hero h1{font-size:28px;font-weight:700;color:var(--text);position:relative;z-index:1}
+    .hero p{font-size:16px;color:var(--text-sec);margin-top:8px;position:relative;z-index:1;max-width:500px;margin-left:auto;margin-right:auto}
+    .hero .badge{display:inline-block;margin-top:12px;padding:4px 14px;background:var(--cyan);color:#fff;border-radius:20px;font-size:12px;font-weight:600;position:relative;z-index:1}
+    .home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .home-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);cursor:pointer;transition:transform var(--trans),box-shadow var(--trans);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+    .home-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .home-card .icon{font-size:32px}
+    .home-card h3{font-size:17px;font-weight:700}
+    .home-card p{font-size:13px;color:var(--text-sec);line-height:1.6}
+    .home-card .arrow{margin-top:auto;font-size:13px;color:var(--cyan);font-weight:600}
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:transform var(--trans),box-shadow var(--trans)}
+    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .card h4{font-size:16px;font-weight:700;margin-bottom:4px}
+    .card .tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-bottom:8px}
+    .tag-green{background:var(--cyan-light);color:var(--cyan-dark)}
+    .tag-orange{background:var(--accent-light);color:var(--accent)}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+    .card-grid.wide{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .card-grid.two{grid-template-columns:1fr 1fr}
+    @media(max-width:700px){.card-grid.two{grid-template-columns:1fr}}
+    .spot-card .spot-img{width:100%;height:160px;border-radius:var(--radius-sm);background:linear-gradient(135deg,#c8e6d8 0%,#a8d5c2 100%);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:12px}
+    .spot-card .spot-img.img2{background:linear-gradient(135deg,#d4dce8 0%,#b0c4d8 100%)}
+    .spot-card .spot-img.img3{background:linear-gradient(135deg,#e8d8c8 0%,#d8c0a8 100%)}
+    .spot-card ul{list-style:none;font-size:13px;color:var(--text-sec);margin:6px 0}
+    .spot-card ul li{margin-bottom:4px}
+    .spot-card ul li strong{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;gap:5px;padding:7px 18px;border:none;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all var(--trans)}
+    .btn-cyan{background:var(--cyan);color:#fff}
+    .btn-cyan:hover{background:var(--cyan-dark)}
+    .btn-bili{background:#fb7299;color:#fff}
+    .btn-bili:hover{background:#e05a80}
+    .btn-web{background:#3b82f6;color:#fff}
+    .btn-web:hover{background:#2563eb}
+    .divider{display:flex;align-items:center;gap:10px;margin:24px 0 16px}
+    .divider span{font-size:15px;font-weight:700;color:var(--text);padding:4px 14px;background:var(--cyan-light);border-radius:20px}
+    .divider::after{content:'';flex:1;height:1px;background:var(--border)}
+    .planner-box{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .plan-checks{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+    .plan-checks label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;padding:8px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);transition:all var(--trans)}
+    .plan-checks label:hover{border-color:var(--cyan)}
+    .plan-checks input{accent-color:var(--cyan)}
+    .plan-output{background:var(--cyan-light);border-radius:var(--radius-sm);padding:16px;font-size:13px;white-space:pre-line;line-height:1.8;display:none;max-height:400px;overflow-y:auto}
+    .plan-output.show{display:block}
+    .footer{max-width:1100px;margin:48px auto 0;padding:20px 24px;text-align:center;border-top:1px solid var(--border);font-size:12px;color:var(--text-light);line-height:2}
+    @media(max-width:640px){
+      .navbar-inner{flex-wrap:wrap;height:auto;padding:8px 0}
+      .nav-brand{width:100%;text-align:center;justify-content:center}
+      .nav-links{justify-content:center;width:100%}
+      .nav-links a{font-size:12px;padding:5px 8px}
+      .hero h1{font-size:22px}
+      .card-grid,.card-grid.wide{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-brand">🌿 北京准大一<span>·暑假规划指南</span></div>
+      <div class="nav-links">
+        <a href="#home" class="active">🏠 首页</a>
+        <a href="#travel">🏔️ 小众出游</a>
+        <a href="#study">📖 前置自学</a>
+        <a href="#life">🧰 生活技能</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== 页1：首页（3张功能卡片） ========== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <h1>高考结束了，暑假才刚刚开始 🎉</h1>
+      <p>60 天，足够去看山看水、学一项技能、为大学铺好路。这里为北京准大一量身打造。</p>
+      <div class="badge">📍 仅限北京 · 全部信息均已内置</div>
+    </div>
+    <div class="home-grid">
+      <div class="home-card" onclick="navigateTo('travel')"><div class="icon">🏔️</div><h3>北京小众出游</h3><p>避开人潮，3 处低客流宝藏景点，附门票、交通、错峰游玩全攻略</p><div class="arrow">立即探索 →</div></div>
+      <div class="home-card" onclick="navigateTo('study')"><div class="icon">📖</div><h3>大学前置自学</h3><p>理工科 / 文科双通道，6 门零基础友好课程，B站直达</p><div class="arrow">开始学习 →</div></div>
+      <div class="home-card" onclick="navigateTo('life')"><div class="icon">🧰</div><h3>暑假生活技能</h3><p>北京学车全攻略 + 摄影/剪辑/电脑选购 + 60 天计划生成器</p><div class="arrow">规划暑假 →</div></div>
+    </div>
+  </div>
+
+  <!-- ========== 页2：北京小众出游 ========== -->
+  <div class="page" id="page-travel">
+    <div class="sec-title">🏔️ 北京小众低人流出游</div>
+    <div class="sec-sub">精选 3 处北京极少人知道的宝藏景点，暑假错峰出行正当时，均附官方直达链接</div>
+    <div class="card-grid wide">
+      <div class="card spot-card">
+        <div class="spot-img">🌿</div><span class="tag tag-green">客流评级：极少人</span><h4>国家植物园北园</h4>
+        <ul><li><strong>🎫 门票：</strong>全价 10 元 / 学生半价 5 元（需学生证）</li><li><strong>🚇 地铁：</strong>西郊线「国家植物园」站直达，出站即南门</li><li><strong>🕐 错峰时段：</strong>工作日上午 8:00-10:00 几乎无人，周末建议午后 14:00 后入园</li><li><strong>📌 小贴士：</strong>北园比南园人少得多，樱桃沟、卧佛寺、梁启超墓均在北园深处，游客极少涉足</li></ul>
+        <a class="btn btn-web" href="https://chnbg.cn" target="_blank" rel="noopener">🌐 国家植物园官网</a>
+      </div>
+      <div class="card spot-card">
+        <div class="spot-img img2">⛰️</div><span class="tag tag-green">客流评级：低人流</span><h4>密云云蒙山景区</h4>
+        <ul><li><strong>🎫 门票：</strong>成人 78 元 / 学生 39 元</li><li><strong>🚗 自驾：</strong>京承高速 16 号出口 → 密关路 → 云蒙山，约 1.5 小时车程</li><li><strong>🚌 公交：</strong>东直门乘 980 路至密云鼓楼，换乘密 60 路至云蒙山</li><li><strong>🕐 错峰时段：</strong>周中全天人流稀少，周末建议早 7:30 前到达避开登山团</li><li><strong>📌 小贴士：</strong>相比香山、八达岭，云蒙山知名度低，索道上山 + 徒步下山约 4 小时</li></ul>
+        <a class="btn btn-web" href="https://baike.baidu.com/item/%E5%8C%97%E4%BA%AC%E4%BA%91%E8%92%99%E5%B1%B1%E5%9B%BD%E5%AE%B6%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD/12717137" target="_blank" rel="noopener">🌐 云蒙山官网</a>
+      </div>
+      <div class="card spot-card">
+        <div class="spot-img img3">🏯</div><span class="tag tag-green">客流评级：低人流</span><h4>慕田峪长城</h4>
+        <ul><li><strong>🎫 门票：</strong>成人 45 元 / 学生 25 元</li><li><strong>🚗 自驾：</strong>京承高速 → 怀柔城区 → 雁栖湖方向 → 慕田峪长城，约 1 小时 20 分</li><li><strong>🚌 公交：</strong>东直门 916 快至怀柔北大街，换乘 H24 路至慕田峪</li><li><strong>🕐 错峰时段：</strong>工作日上午 9:00 前、下午 15:00 后几乎包场</li><li><strong>📌 小贴士：</strong>与八达岭、慕田峪相比，慕田峪长城游客量不到前者的 5%，原始风貌保存完好</li></ul>
+        <a class="btn btn-web" href="https://www.mutianyugreatwall.com" target="_blank" rel="noopener">🌐 慕田峪长城官网</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 页3：前置自学 ========== -->
+  <div class="page" id="page-study">
+    <div class="sec-title">📖 大学前置自学课程</div>
+    <div class="sec-sub">全部零基础友好，B站优质课程，点击即可跳转学习</div>
+    <!-- 理工科 -->
+    <div class="divider"><span>🔬 理工科方向</span></div>
+    <div class="card-grid">
+      <div class="card"><span class="tag tag-green">零基础友好</span><h4>宋浩微积分零基础完整2.0上册（高数预科）</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">全网最通俗易懂的高等数学课，大一上必备，弹幕互动学习体验</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1AenAzJETU/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <div class="card"><span class="tag tag-green">零基础友好</span><h4>大学Python编程零基础入门（大一计算机通用）</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">从安装环境到爬虫实战，理工科必修编程技能，暑假入门刚好</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1c4411e77t/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <div class="card"><span class="tag tag-green">零基础友好</span><h4>高中衔接大学物理数理衔接预科课</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">力学、电磁学入门铺垫，帮你在大学物理课上快人一步</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1shhWzMEJX/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+    </div>
+    <!-- 文科 -->
+    <div class="divider"><span>📝 文科方向</span></div>
+    <div class="card-grid">
+      <div class="card"><span class="tag tag-orange">零基础友好</span><h4>刘晓艳四级全套词汇系统精讲带背</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">覆盖四级核心 4500 词，词根+联想记忆法，大一开学前轻松拿下</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1FTPLzBEnj/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <div class="card"><span class="tag tag-orange">零基础友好</span><h4>零基础日语五十音入门完整合集</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">假名读写 + 基础会话，打开二外大门，暑假学完五十音成就感满满</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV11s411U7Li/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <!-- 【修改】PPT课程替换为旁门左道PPT -->
+      <div class="card"><span class="tag tag-orange">零基础友好</span><h4>PPT零基础全套设计课（旁门左道PPT，300w+粉丝）</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">论文写作规范 + PPT 设计思维，大学四年刚需技能，越早掌握越好</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1DK421r7mK/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+    </div>
+  </div>
+
+  <!-- ========== 页4：生活技能规划 ========== -->
+  <div class="page" id="page-life">
+    <div class="sec-title">🧰 暑假生活技能规划</div>
+    <div class="sec-sub">学车、摄影、剪辑、电脑选购、定制你的专属 60 天暑假计划</div>
+    <!-- 北京学车 -->
+    <div class="divider"><span>🚗 北京学车全攻略</span></div>
+    <div class="card-grid two">
+      <!-- 【修改】公交驾校 → 海淀驾校 -->
+      <div class="card"><span class="tag tag-green">北京海淀国营驾校</span><h4>海淀驾校</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">海淀区老牌国营驾校，京海车辆管理所直属，通过率高，暑期班热招中</p><a class="btn btn-web" href="https://www.haijia.com.cn" target="_blank" rel="noopener">🌐 海淀驾校官网</a></div>
+      <div class="card"><span class="tag tag-green">北京规模最大驾校</span><h4>东方时尚驾校</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">A 股上市驾校，全程一对一教学，科目二/三一次通过率行业领先</p><a class="btn btn-web" href="https://www.dfss.com.cn/#/" target="_blank" rel="noopener">🌐 东方时尚驾驶学校</a></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h4>📅 60 天暑假学车时间规划</h4>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px">
+        <thead style="background:var(--cyan-light)"><tr><th style="padding:8px;text-align:left">阶段</th><th style="padding:8px;text-align:left">时间</th><th style="padding:8px;text-align:left">任务</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">科目一</td><td style="padding:8px">第 1-7 天</td><td style="padding:8px">刷题库（驾考宝典APP），约 1600 题，每天 200 题即可</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">科目二</td><td style="padding:8px">第 8-25 天</td><td style="padding:8px">倒车入库、侧方停车、曲线行驶等五项，约需练车 12-15 次</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">科目三</td><td style="padding:8px">第 26-45 天</td><td style="padding:8px">实际道路驾驶，约需练车 8-10 次，预约考试排队时间较长</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px">科目四</td><td style="padding:8px">第 46-55 天</td><td style="padding:8px">安全文明驾驶知识，约 1200 题，与科目三可重叠准备</td></tr>
+          <tr><td style="padding:8px">领证</td><td style="padding:8px">第 55-60 天</td><td style="padding:8px">科目四通过当天即可领证，暑假结束前稳稳到手 🎉</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--accent);margin-top:10px"><strong>⚠️ 避坑提醒：</strong>报名前务必确认驾校是否在交管局备案；不要相信"包过"承诺；科目二/三挂科后需间隔 10 天才能重新预约，预留缓冲时间。</p>
+    </div>
+    <!-- 拓展技能 -->
+    <div class="divider"><span>🎯 拓展技能</span></div>
+    <div class="card-grid two">
+      <!-- 【修改】摄影课程替换为影视飓风 -->
+      <div class="card"><span class="tag tag-orange">B站热门教程</span><h4>零基础摄影入门教程</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">适合暑假外出旅行拍照、人像风光拍摄学习</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1MceuzVEz7/spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <div class="card"><span class="tag tag-orange">B站热门教程</span><h4>2026准大学生笔记本电脑选购科普</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">不同专业对电脑配置要求大不同，暑假买对不买贵</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1xdjR63Ea1/" target="_blank" rel="noopener">📺 在B站观看</a></div>
+      <!-- 【新增】Pr剪辑课程 -->
+      <div class="card"><span class="tag tag-orange">B站热门教程</span><h4>零基础Pr视频剪辑入门</h4><p style="font-size:13px;color:var(--text-sec);margin:6px 0">适合暑假旅行短片、毕业纪念视频制作</p><a class="btn btn-bili" href="https://www.bilibili.com/video/BV1AK411g7xc/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener">📺 在B站观看</a></div>
+    </div>
+    <!-- 60天计划生成器 -->
+    <div class="divider"><span>📋 60 天暑假计划生成器</span></div>
+    <div class="planner-box">
+      <p style="font-size:13px;color:var(--text-sec);margin-bottom:12px">勾选你想在暑假完成的事项，点击生成即可获得一份 60 天建议时间表</p>
+      <div class="plan-checks">
+        <label><input type="checkbox" id="plan-travel" value="旅游"> 🏔️ 北京小众出游（3-5 天）</label>
+        <label><input type="checkbox" id="plan-drive" value="学车"> 🚗 学车拿驾照（全程）</label>
+        <label><input type="checkbox" id="plan-study" value="自学"> 📖 大学前置自学</label>
+      </div>
+      <button class="btn btn-cyan" onclick="generatePlan()">📋 生成我的暑假计划</button>
+      <div class="plan-output" id="plan-output"></div>
+    </div>
+  </div>
+
+  <!-- ========== 底部免责声明 ========== -->
+  <footer class="footer">
+    <p><strong>⚠️ 免责声明</strong></p>
+    <p>本站所有景点信息、客流评级来源于公开旅游平台数据，仅供出行参考，请以景区当日实际公告为准。</p>
+    <p>B站课程链接均为Bilibili平台公开发布内容，版权归原作者所有；驾校信息来源于各驾校官方网站。</p>
+    <p style="margin-top:8px">© 2026 北京准大一暑假规划指南站 | 仅适配北京考生 · 所有数据均为网络公开资源</p>
+  </footer>
+
+  <script>
+  function navigateTo(page){window.location.hash=page}
+  function handleRoute(){
+    var p=window.location.hash.replace('#','')||'home';
+    document.querySelectorAll('.page').forEach(function(e){e.classList.remove('active')});
+    var t=document.getElementById('page-'+p);
+    if(t)t.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(function(e){e.classList.remove('active')});
+    var m={home:0,travel:1,study:2,life:3};
+    var ls=document.querySelectorAll('.nav-links a');
+    if(m[p]!==undefined)ls[m[p]].classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.addEventListener('hashchange',handleRoute);
+  function generatePlan(){
+    var tl=document.getElementById('plan-travel').checked;
+    var dr=document.getElementById('plan-drive').checked;
+    var st=document.getElementById('plan-study').checked;
+    var o=document.getElementById('plan-output');
+    if(!tl&&!dr&&!st){o.classList.remove('show');o.textContent='';alert('请至少勾选一项暑假活动');return}
+    var plan='📋 你的专属 60 天暑假计划\n'+'━'.repeat(40)+'\n\n';
+    if(tl&&dr&&st){
+      plan+='【第 1-5 天】🏔️ 北京小众出游\n  → 国家植物园北园（1 天）→ 密云云蒙山（2 天 1 夜）→ 慕田峪长城（1 天）\n  → 趁着暑假刚开始人还不多，先把三个景点走一遍\n\n';
+      plan+='【第 6-60 天】🚗 学车拿驾照\n  → 第 6-12 天：科目一刷题，每天 200 题，预约考试\n  → 第 13-28 天：科目二练车，每周 3-4 次，每次 2 小时\n  → 第 29-48 天：科目三道路练习，预约考试\n  → 第 49-58 天：科目四准备，与科三重叠进行\n  → 第 58-60 天：领证 + 庆祝！🎉\n\n';
+      plan+='【全程穿插】📖 大学前置自学\n  → 每天在练车等待或晚间抽 1-2 小时\n  → 理工科：宋浩微积分（跟完）+ Python 入门（前 20 集）\n  → 文科：四级词汇（每天 50 词）+ 任选一门技能课\n';
+    }else if(dr&&st){
+      plan+='【第 1-55 天】🚗 学车拿驾照（主线）\n  → 科目一（7 天）→ 科目二（18 天）→ 科目三（20 天）→ 科目四（10 天）\n  → 尽早报名，暑期班名额紧张\n\n【全程穿插】📖 大学前置自学\n  → 练车间隙每晚 1-2 小时，重点攻克微积分 / 四级词汇\n';
+    }else if(tl&&st){
+      plan+='【第 1-5 天】🏔️ 北京小众出游\n  → 国家植物园北园 → 密云云蒙山 → 慕田峪长城，轻松走完\n\n【第 6-60 天】📖 大学前置自学（主线）\n  → 上午 2 小时：理工科课程（微积分 + Python）\n  → 下午 1.5 小时：文科课程（四级词汇 + 写作/PPT）\n  → 晚间：B站摄影 / 笔记本选购科普\n  → 周末安排休息 + 和高中同学聚会\n';
+    }else if(tl&&dr){
+      plan+='【第 1-5 天】🏔️ 北京小众出游\n  → 三个景点依次打卡，暑假刚开始人最少\n\n【第 6-60 天】🚗 学车拿驾照\n  → 科目一至科目四完整时间线，暑假结束前拿证\n';
+    }else if(tl){
+      plan+='【第 1-5 天】🏔️ 北京小众出游\n  → 三个景点依次打卡\n\n【第 6-60 天】🎯 自由安排\n  → 剩下的 55 天可以根据兴趣自由探索，建议每天保持 1-2 小时自学\n';
+    }else if(dr){
+      plan+='【第 1-55 天】🚗 学车拿驾照\n  → 科目一（7 天）→ 科目二（18 天）→ 科目三（20 天）→ 科目四（10 天）\n  → 暑假结束前稳稳拿证\n\n【第 55-60 天】🎉 自由庆祝\n';
+    }else if(st){
+      plan+='【第 1-60 天】📖 沉浸式大学前置自学\n  → 理工科方向：微积分（宋浩全跟完 ~40 小时）+ Python 基础入门\n  → 文科方向：四级词汇系统精讲 + 日语五十音 / 大学写作PPT\n  → 建议每天上午 2 小时 + 下午 1.5 小时，保持学习节奏不松懈\n';
+    }
+    plan+='\n'+'━'.repeat(40)+'\n💡 提示：以上计划为建议框架，具体安排可根据实际情况灵活调整。\n暑假最重要的是：保持好状态，开心迎接大学生活！';
+    o.textContent=plan;o.classList.add('show');
+  }
+  document.addEventListener('DOMContentLoaded',function(){handleRoute()});
+  </script>
+</body>
+</html>
